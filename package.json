@@ -31,7 +31,7 @@
   ],
   "devDependencies": {
     "@cloudfour/eslint-config": "29.0.1",
-    "@rollup/plugin-babel": "7.1.0",
+    "@rollup/plugin-babel": "7.2.0",
     "@rollup/plugin-node-resolve": "16.0.3",
     "browser-sync": "3.0.4",
     "cypress": "16.4.0",
