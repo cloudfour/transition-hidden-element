@@ -42,7 +42,7 @@
     "gulp-clean": "0.4.0",
     "gulp-copy": "5.0.0",
     "npm-run-all2": "9.1.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "rollup": "4.69.3"
   },
   "prettier": {
