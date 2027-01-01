@@ -1,3 +1,5 @@
+import { transitionHiddenElement } from '../../src/index.js';
+
 const opacityIsTransitioning = (element) => {
   const opacity = getComputedStyle(element).getPropertyValue('opacity');
   return opacity > 0 && opacity < 1;
@@ -111,6 +113,29 @@ describe('Fade With Timeout waitMode', () => {
 
       cy.log('Confirm `hidden` is added when the timeout ends');
       cy.get('.js-fade-out-timeout').should('have.attr', 'hidden');
+    });
+  });
+
+  it('Showing cancels every pending hide timeout', () => {
+    cy.visit('/');
+    cy.window().then((contextWindow) => {
+      const element = contextWindow.document.createElement('div');
+      const transitioner = transitionHiddenElement({
+        element,
+        visibleClass: 'is-shown',
+        waitMode: 'timeout',
+        timeoutDuration: 300,
+      });
+
+      transitioner.show();
+      transitioner.hide();
+      transitioner.hide();
+      transitioner.show();
+
+      cy.wait(400).then(() => {
+        assert.isFalse(element.hasAttribute('hidden'));
+        assert.isFalse(transitioner.isHidden());
+      });
     });
   });
 });

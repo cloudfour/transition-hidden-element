@@ -117,6 +117,9 @@ export function transitionHiddenElement({
       if (waitMode === 'transitionend') {
         element.addEventListener('transitionend', listener);
       } else if (waitMode === 'timeout') {
+        if (this.timeout) {
+          clearTimeout(this.timeout);
+        }
         this.timeout = setTimeout(() => {
           applyHiddenAttributes();
         }, timeoutDuration);
